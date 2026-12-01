@@ -910,7 +910,7 @@
   function updateStats(items) {
     $("equipmentCount").textContent = items.length;
     $("lowStockCount").textContent =
-      items.filter(item => item.quantity <= item.reorderLevel).length;
+      items.filter(item => item.active !== false && item.quantity <= item.reorderLevel).length;
     $("inStockCount").textContent =
       items.filter(item => item.quantity > 0).length;
   }
